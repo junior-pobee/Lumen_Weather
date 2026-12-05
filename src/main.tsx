@@ -8,3 +8,21 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <App />
   </React.StrictMode>
 );
+
+window.setTimeout(() => {
+  const startup = document.getElementById("startup-screen");
+  if (!startup) return;
+  startup.classList.add("is-hidden");
+  window.setTimeout(() => startup.remove(), 220);
+}, 1150);
+
+if ("serviceWorker" in navigator && import.meta.env.PROD) {
+  const appBase = new URL(import.meta.env.BASE_URL, window.location.origin);
+  const workerUrl = new URL("service-worker.js", appBase);
+  navigator.serviceWorker.register(workerUrl.href, {
+    scope: appBase.pathname,
+    updateViaCache: "none"
+  }).catch(error => {
+    console.error("Lumen Weather service worker registration failed:", error);
+  });
+}

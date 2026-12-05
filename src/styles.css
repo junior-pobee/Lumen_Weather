@@ -764,3 +764,8 @@ body {
     grid-template-columns: .75fr .5fr .55fr 1fr;
   }
 }
+
+
+#startup-screen{font-family:Arial,sans-serif}
+#startup-screen img{display:block}
+#startup-screen.is-hidden{opacity:0;visibility:hidden}

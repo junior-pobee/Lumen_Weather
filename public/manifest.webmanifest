@@ -1,0 +1,35 @@
+{
+  "id": "/Lumen_Weather/",
+  "name": "Lumen Weather",
+  "short_name": "Lumen Weather",
+  "description": "A cinematic window into the atmosphere, powered by real weather data.",
+  "lang": "en",
+  "start_url": "/Lumen_Weather/",
+  "scope": "/Lumen_Weather/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["weather", "utilities", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/Lumen_Weather/icons/grand-lumen-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Lumen_Weather/icons/grand-lumen-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Lumen_Weather/icons/grand-lumen-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
