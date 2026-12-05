@@ -3,7 +3,7 @@ import {
   Activity, AlertTriangle, ArrowDown, ArrowUp, Cloud, CloudDrizzle, CloudFog,
   CloudLightning, CloudMoon, CloudRain, CloudSun, Compass, Droplets, Eye,
   Gauge, LocateFixed, MapPin, Moon, Navigation, RefreshCw, Search, Sparkles,
-  Sun, Sunrise, Sunset, Thermometer, Wind, X, LoaderCircle, CalendarDays
+  Sun, Sunrise, Sunset, Thermometer, Wind, X, LoaderCircle, CalendarDays, LayoutDashboard, Bell, UserRound, Settings
 } from "lucide-react";
 import {
   describeWeather, getAirQuality, getWeather, searchPlaces, weatherMood,
@@ -147,6 +147,14 @@ function App() {
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="grain" />
+      <aside className="side-rail" aria-label="Weather navigation">
+        <a className="rail-brand" href="#" aria-label="Lumen Weather home"><span className="brand-mark"><span /></span></a>
+        <a className="rail-link active" href="#overview" aria-label="Overview"><LayoutDashboard size={19} /></a>
+        <a className="rail-link" href="#forecast" aria-label="Forecast"><CloudSun size={19} /></a>
+        <a className="rail-link" href="#week" aria-label="Seven-day outlook"><CalendarDays size={19} /></a>
+        <a className="rail-link" href="#intelligence" aria-label="Environmental intelligence"><Activity size={19} /></a>
+        <a className="rail-link" href="#settings" aria-label="Settings"><Settings size={19} /></a>
+      </aside>
       <header className="topbar">
         <a className="brand" href="#" aria-label="Lumen Weather home">
           <span className="brand-mark"><span /></span>
@@ -158,7 +166,7 @@ function App() {
         </div>
       </header>
 
-      <section className="hero-layout">
+      <section className="hero-layout" id="overview">
         <div className="hero-copy">
           <div className="eyebrow"><span className="eyebrow-line" /> YOUR WINDOW INTO THE ATMOSPHERE</div>
           <div className="place-line">
@@ -215,14 +223,14 @@ function App() {
         <button className="refresh-button" onClick={() => loadPlace(place, true)} disabled={refreshing || loading}>{refreshing ? <LoaderCircle size={15} className="spin" /> : <RefreshCw size={15} />} UPDATE</button>
       </section>
 
-      <section className="metrics-grid">
+      <section className="metrics-grid" id="conditions">
         <Metric icon={<Thermometer />} label="FEELS LIKE" value={weather ? `${Math.round(weather.current.apparent)}°` : "—"} detail="Perceived temperature" />
         <Metric icon={<Droplets />} label="HUMIDITY" value={weather ? `${Math.round(weather.current.humidity)}%` : "—"} detail="Relative moisture" />
         <Metric icon={<Wind />} label="WIND SPEED" value={weather ? `${Math.round(weather.current.windSpeed)}` : "—"} unit="km/h" detail={weather ? `${Math.round(weather.current.windDirection)}° direction` : "Surface wind"} />
         <Metric icon={<Gauge />} label="PRESSURE" value={weather ? `${Math.round(weather.current.pressure)}` : "—"} unit="hPa" detail="Sea-level reference" />
       </section>
 
-      <section className="content-grid">
+      <section className="content-grid" id="forecast">
         <div className="glass-panel forecast-panel">
           <div className="panel-heading"><div><span className="section-kicker">THE NEXT HOURS</span><h3>Forecast flow</h3></div><span className="panel-tag">18H OUTLOOK</span></div>
           <div className="hourly-strip">
@@ -246,7 +254,7 @@ function App() {
         </div>
       </section>
 
-      <section className="glass-panel week-panel">
+      <section className="glass-panel week-panel" id="week">
         <div className="panel-heading"><div><span className="section-kicker">AHEAD OF THE ATMOSPHERE</span><h3>Seven-day outlook</h3></div><span className="panel-tag">7 DAYS</span></div>
         <div className="week-list">
           {weather?.daily.map((item, index) => <div className="week-row" key={item.date}>
@@ -263,7 +271,7 @@ function App() {
       <section className="section-heading intelligence-heading">
         <div><span className="section-kicker">BEYOND THE FORECAST</span><h2>Environmental intelligence<span>.</span></h2></div>
       </section>
-      <section className="intelligence-grid">
+      <section className="intelligence-grid" id="intelligence">
         <div className="glass-panel intel-card">
           <div className="intel-top"><span className="intel-icon"><Sun size={18} /></span><span className="section-kicker">ULTRAVIOLET</span></div>
           <div className="intel-value">{day ? Math.round(day.uv) : "—"}<small> UV</small></div>
@@ -293,7 +301,7 @@ function App() {
         <span className="data-source">OPEN-METEO</span>
       </section>
 
-      <footer className="footer">
+      <footer className="footer" id="settings">
         <a className="brand footer-brand" href="#"><span className="brand-mark"><span /></span><span className="brand-copy"><strong>LUMEN</strong><small>WEATHER</small></span></a>
         <span>READ THE ATMOSPHERE.</span>
         <span>PART OF THE GRAND-LUMEN ECOSYSTEM</span>
