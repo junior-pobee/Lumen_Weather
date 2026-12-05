@@ -16,8 +16,8 @@ window.setTimeout(() => {
   window.setTimeout(() => startup.remove(), 220);
 }, 1150);
 
-if ("serviceWorker" in navigator && import.meta.env.PROD) {
-  const appBase = new URL(import.meta.env.BASE_URL, window.location.origin);
+if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+  const appBase = new URL("/Lumen_Weather/", window.location.origin);
   const workerUrl = new URL("service-worker.js", appBase);
   navigator.serviceWorker.register(workerUrl.href, {
     scope: appBase.pathname,
