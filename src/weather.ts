@@ -19,6 +19,9 @@ export type WeatherData = {
     windSpeed: number;
     windDirection: number;
     pressure: number;
+    cloudCover: number;
+    visibility: number;
+    windGust: number;
     isDay: boolean;
   };
   hourly: Array<{
@@ -76,7 +79,7 @@ export async function getWeather(place: Place): Promise<WeatherData> {
   url.search = new URLSearchParams({
     latitude: String(place.latitude),
     longitude: String(place.longitude),
-    current: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m,surface_pressure,is_day",
+    current: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m,surface_pressure,cloud_cover,visibility,wind_gusts_10m,is_day",
     hourly: "temperature_2m,precipitation_probability,weather_code,wind_speed_10m",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max",
     timezone: "auto",
@@ -87,7 +90,7 @@ export async function getWeather(place: Place): Promise<WeatherData> {
   const data = await response.json();
   const currentIndex = Math.max(0, data.hourly.time.findIndex((time: string) => time >= data.current.time));
   return {
-    place,
+    place: { ...place, timezone: data.timezone ?? place.timezone },
     current: {
       time: data.current.time,
       temperature: data.current.temperature_2m,
@@ -98,6 +101,9 @@ export async function getWeather(place: Place): Promise<WeatherData> {
       windSpeed: data.current.wind_speed_10m,
       windDirection: data.current.wind_direction_10m,
       pressure: data.current.surface_pressure,
+      cloudCover: data.current.cloud_cover ?? 0,
+      visibility: data.current.visibility ?? 0,
+      windGust: data.current.wind_gusts_10m ?? data.current.wind_speed_10m,
       isDay: Boolean(data.current.is_day)
     },
     hourly: data.hourly.time.slice(currentIndex, currentIndex + 18).map((time: string, index: number) => {
