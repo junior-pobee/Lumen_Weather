@@ -31,7 +31,10 @@ function WeatherIcon({ code, isDay = true, size = 22 }: { code: number; isDay?: 
 }
 
 function formatHour(value: string) {
-  return new Date(value).toLocaleTimeString([], { hour: "numeric" });
+  const match = value.match(/T(\\d{2}):(\\d{2})/);
+  if (!match) return value;
+  const date = new Date(2000, 0, 1, Number(match[1]), Number(match[2]));
+  return date.toLocaleTimeString([], { hour: "numeric" });
 }
 
 function formatDay(value: string, index: number) {
@@ -41,7 +44,17 @@ function formatDay(value: string, index: number) {
 }
 
 function formatClock(value: string) {
-  return new Date(value).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const match = value.match(/T(\\d{2}):(\\d{2})/);
+  if (!match) return "—";
+  return new Date(2000, 0, 1, Number(match[1]), Number(match[2])).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
+
+function formatLocalTime(value: Date, timezone: string) {
+  try {
+    return new Intl.DateTimeFormat([], { hour: "numeric", minute: "2-digit", timeZone: timezone === "auto" ? undefined : timezone }).format(value);
+  } catch {
+    return value.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }
 }
 
 function App() {
@@ -73,6 +86,7 @@ function App() {
     try {
       const result = await getWeather(nextPlace);
       setWeather(result);
+      setPlace(result.place);
       setAirLoading(true);
       getAirQuality(nextPlace).then(setAir).catch(() => setAir(null)).finally(() => setAirLoading(false));
     } catch (cause) {
@@ -138,7 +152,8 @@ function App() {
     localStorage.setItem("lumen-weather-saved", JSON.stringify(next));
   }
 
-  const hourly = useMemo(() => weather?.hourly.slice(0, 12) ?? [], [weather]);
+  const hourly = useMemo(() => weather?.hourly.slice(0, 18) ?? [], [weather]);
+  const localTime = formatLocalTime(now, weather?.place.timezone ?? place.timezone);
   const uvLabel = day ? day.uv <= 2 ? "Low" : day.uv <= 5 ? "Moderate" : day.uv <= 7 ? "High" : day.uv <= 10 ? "Very high" : "Extreme" : "—";
   const aqiLabel = air?.europeanAqi === undefined ? "Unavailable" : air.europeanAqi <= 20 ? "Very good" : air.europeanAqi <= 40 ? "Good" : air.europeanAqi <= 60 ? "Fair" : air.europeanAqi <= 80 ? "Poor" : air.europeanAqi <= 100 ? "Very poor" : "Extremely poor";
 
@@ -184,7 +199,7 @@ function App() {
           </div>
           <p className="hero-description">{weather ? "A live reading of the atmosphere around you." : "Live atmospheric conditions are loading."}</p>
           <div className="hero-meta">
-            <span><Clock3Icon /> {now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} local time</span>
+            <span><Clock3Icon /> {localTime} local time</span>
             <span><CalendarDays size={14} /> {now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" })}</span>
           </div>
           <div className="hero-actions">
@@ -206,14 +221,25 @@ function App() {
           {error && <div className="error-note"><AlertTriangle size={15} /> {error}<button onClick={() => setError("")}><X size={14} /></button></div>}
         </div>
 
-        <div className="sky-stage">
-          <div className="sky-orbit orbit-one" />
-          <div className="sky-orbit orbit-two" />
-          <div className="sky-glow" />
-          <div className="sky-art">
-            {mood === "storm" ? <CloudLightning size={164} strokeWidth={0.7} /> : mood === "rain" ? <CloudRain size={164} strokeWidth={0.7} /> : mood === "sun" ? <Sun size={174} strokeWidth={0.65} /> : mood === "night" ? <Moon size={158} strokeWidth={0.65} /> : <CloudSun size={174} strokeWidth={0.65} />}
+        <div className={`sky-stage globe-stage mood-${mood}`}>
+          <div className="globe-topline"><span>3D ATMOSPHERIC OVERVIEW</span><span><i /> LIVE MODEL</span></div>
+          <div className="globe-orbit globe-orbit-one" />
+          <div className="globe-orbit globe-orbit-two" />
+          <div className="weather-orb" aria-hidden="true">
+            <div className="orb-atmosphere" />
+            <div className="orb-surface" />
+            <div className="orb-land" />
+            <div className="orb-cloud-layer orb-cloud-one" />
+            <div className="orb-cloud-layer orb-cloud-two" />
+            <div className="orb-light" />
+            <div className="orb-shade" />
           </div>
-          <div className="sky-caption"><span className="caption-dot" /> ATMOSPHERIC PROFILE <span>01 / LIVE</span></div>
+          <div className="globe-stat globe-stat-left"><small>LOCAL TIME</small><strong>{localTime}</strong><span>{now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })}</span></div>
+          <div className="globe-stat globe-stat-right"><small>WIND SPEED</small><strong>{weather ? Math.round(weather.current.windSpeed) : "—"} <em>km/h</em></strong><span>{weather ? Math.round(weather.current.windDirection) + "° direction" : "Awaiting data"}</span></div>
+          <div className="globe-bottomline">
+            <div><small>WEATHER PROFILE</small><strong>{loading ? "Reading the atmosphere" : describeWeather(weather?.current.code ?? 2)}</strong></div>
+            <div><small>CLOUD COVER</small><strong>{weather ? Math.round(weather.current.cloudCover) + "%" : "—"}</strong></div>
+          </div>
           <div className="sky-coordinate">{place.latitude.toFixed(3)}° {place.latitude >= 0 ? "N" : "S"} &nbsp; {Math.abs(place.longitude).toFixed(3)}° {place.longitude >= 0 ? "E" : "W"}</div>
         </div>
       </section>
@@ -228,6 +254,10 @@ function App() {
         <Metric icon={<Droplets />} label="HUMIDITY" value={weather ? `${Math.round(weather.current.humidity)}%` : "—"} detail="Relative moisture" />
         <Metric icon={<Wind />} label="WIND SPEED" value={weather ? `${Math.round(weather.current.windSpeed)}` : "—"} unit="km/h" detail={weather ? `${Math.round(weather.current.windDirection)}° direction` : "Surface wind"} />
         <Metric icon={<Gauge />} label="PRESSURE" value={weather ? `${Math.round(weather.current.pressure)}` : "—"} unit="hPa" detail="Sea-level reference" />
+        <Metric icon={<Cloud />} label="CLOUD COVER" value={weather ? `${Math.round(weather.current.cloudCover)}%` : "—"} detail="Sky coverage" />
+        <Metric icon={<Eye />} label="VISIBILITY" value={weather ? `${(weather.current.visibility / 1000).toFixed(1)}` : "—"} unit="km" detail="Atmospheric clarity" />
+        <Metric icon={<Wind />} label="WIND GUSTS" value={weather ? `${Math.round(weather.current.windGust)}` : "—"} unit="km/h" detail="Peak gust conditions" />
+        <Metric icon={<Droplets />} label="CURRENT RAIN" value={weather ? `${weather.current.precipitation.toFixed(1)}` : "—"} unit="mm" detail="Measured precipitation" />
       </section>
 
       <section className="content-grid" id="forecast">
