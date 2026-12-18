@@ -31,7 +31,7 @@ function WeatherIcon({ code, isDay = true, size = 22 }: { code: number; isDay?: 
 }
 
 function formatHour(value: string) {
-  const match = value.match(/T(\\d{2}):(\\d{2})/);
+  const match = value.match(/T(\d{2}):(\d{2})/);
   if (!match) return value;
   const date = new Date(2000, 0, 1, Number(match[1]), Number(match[2]));
   return date.toLocaleTimeString([], { hour: "numeric" });
@@ -44,7 +44,7 @@ function formatDay(value: string, index: number) {
 }
 
 function formatClock(value: string) {
-  const match = value.match(/T(\\d{2}):(\\d{2})/);
+  const match = value.match(/T(\d{2}):(\d{2})/);
   if (!match) return "—";
   return new Date(2000, 0, 1, Number(match[1]), Number(match[2])).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 }
