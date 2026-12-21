@@ -353,7 +353,7 @@ function App() {
 }
 
 function Metric({ icon, label, value, unit, detail }: { icon: React.ReactNode; label: string; value: string; unit?: string; detail: string }) {
-  return <div className="glass-panel metric-card"><div className="metric-top"><span className="metric-icon">{icon}</span><span>{label}</span></div><div className="metric-value">{value}<small>{unit}</small></div><p>{detail}</p></div>;
+  return <div className="metric-entry"><div className="metric-top"><span className="metric-icon">{icon}</span><span>{label}</span></div><div className="metric-value">{value}<small>{unit}</small></div><p>{detail}</p></div>;
 }
 
 function Clock3Icon() {
