@@ -252,95 +252,74 @@ function App() {
         </div>
       </section>
 
-      <div className="dashboard-layout">
-        <div className="dashboard-main">
-          <section className="dashboard-section-title">
-            <div><span className="section-kicker">LIVE CONDITIONS</span><h2>Atmospheric readings<span>.</span></h2><p>Real-time measurements from the selected location.</p></div>
-            <button className="refresh-button" onClick={() => loadPlace(place, true)} disabled={refreshing || loading}>{refreshing ? <LoaderCircle size={15} className="spin" /> : <RefreshCw size={15} />} UPDATE</button>
-          </section>
-
-          <section className="metrics-grid" id="conditions">
-            <Metric icon={<Thermometer />} label="FEELS LIKE" value={weather ? `${Math.round(weather.current.apparent)}°` : "—"} detail="Perceived temperature" />
-            <Metric icon={<Droplets />} label="HUMIDITY" value={weather ? `${Math.round(weather.current.humidity)}%` : "—"} detail="Relative moisture" />
-            <Metric icon={<Wind />} label="WIND SPEED" value={weather ? `${Math.round(weather.current.windSpeed)}` : "—"} unit="km/h" detail={weather ? `${Math.round(weather.current.windDirection)}° direction` : "Surface wind"} />
-            <Metric icon={<Gauge />} label="PRESSURE" value={weather ? `${Math.round(weather.current.pressure)}` : "—"} unit="hPa" detail="Sea-level reference" />
-            <Metric icon={<Cloud />} label="CLOUD COVER" value={weather ? `${Math.round(weather.current.cloudCover)}%` : "—"} detail="Sky coverage" />
-            <Metric icon={<Eye />} label="VISIBILITY" value={weather ? `${(weather.current.visibility / 1000).toFixed(1)}` : "—"} unit="km" detail="Atmospheric clarity" />
-            <Metric icon={<Wind />} label="WIND GUSTS" value={weather ? `${Math.round(weather.current.windGust)}` : "—"} unit="km/h" detail="Peak gust conditions" />
-            <Metric icon={<Droplets />} label="CURRENT RAIN" value={weather ? `${weather.current.precipitation.toFixed(1)}` : "—"} unit="mm" detail="Measured precipitation" />
-          </section>
-
-          <section className="glass-panel forecast-panel redesigned-forecast" id="forecast">
-            <div className="panel-heading"><div><span className="section-kicker">HOURLY WEATHER TIMELINE</span><h3>How the day unfolds</h3></div><span className="panel-tag">NEXT 18 HOURS</span></div>
-            <div className="hourly-strip">
-              {hourly.map((item, index) => <div className={`hour-item ${index === 0 ? "hour-now" : ""}`} key={item.time}>
-                <span className="hour-time">{index === 0 ? "NOW" : formatHour(item.time)}</span>
-                <span className="hour-icon"><WeatherIcon code={item.code} isDay={true} size={21} /></span>
-                <strong>{Math.round(item.temperature)}°</strong>
-                <span className="rain-chance"><Droplets size={11} /> {Math.round(item.precipitationProbability)}%</span>
-              </div>)}
-            </div>
-            <div className="forecast-footnote"><Activity size={14} /> Forecast values are model-based and update as new data becomes available.</div>
-          </section>
-
-          <section className="glass-panel week-panel" id="week">
-            <div className="panel-heading"><div><span className="section-kicker">THE DAYS AHEAD</span><h3>Seven-day forecast</h3></div><span className="panel-tag">7 DAYS</span></div>
-            <div className="week-list">
-              {weather?.daily.map((item, index) => <div className="week-row" key={item.date}>
-                <div className="week-day"><strong>{formatDay(item.date, index)}</strong><small>{new Date(`${item.date}T12:00:00`).toLocaleDateString([], { month: "short", day: "numeric" })}</small></div>
-                <div className="week-condition"><WeatherIcon code={item.code} size={20} /><span>{describeWeather(item.code)}</span></div>
-                <div className="week-rain"><Droplets size={13} /> {Math.round(item.precipitationProbability)}%</div>
-                <div className="week-range"><span>{Math.round(item.low)}°</span><div><i style={{ left: "0%", width: `${Math.max(14, Math.min(100, (item.high - item.low) * 5))}%` }} /></div><strong>{Math.round(item.high)}°</strong></div>
-                <div className="week-uv">UV <strong>{Math.round(item.uv)}</strong></div>
-              </div>)}
-              {!weather && <div className="loading-row"><LoaderCircle className="spin" size={18} /> Loading the seven-day outlook</div>}
-            </div>
-          </section>
+      <section className="weather-console" id="conditions">
+        <header className="console-heading">
+          <div><span className="section-kicker">THE ATMOSPHERE, RIGHT NOW</span><h2>Conditions <em>in detail</em></h2></div>
+          <button className="console-refresh" onClick={() => loadPlace(place, true)} disabled={refreshing || loading}>{refreshing ? <LoaderCircle size={15} className="spin" /> : <RefreshCw size={15} />}<span>{refreshing ? "UPDATING" : "REFRESH DATA"}</span></button>
+        </header>
+        <div className="reading-ledger">
+          <div className="ledger-intro"><span>01 / LIVE MEASUREMENTS</span><p>Local atmospheric measurements, presented without the clutter.</p></div>
+          <div className="ledger-grid">
+            <div className="ledger-reading"><span>FEELS LIKE</span><strong>{weather ? Math.round(weather.current.apparent) + "°" : "—"}</strong><small>Perceived temperature</small><Thermometer /></div>
+            <div className="ledger-reading"><span>HUMIDITY</span><strong>{weather ? Math.round(weather.current.humidity) + "%" : "—"}</strong><small>Relative moisture</small><Droplets /></div>
+            <div className="ledger-reading"><span>WIND</span><strong>{weather ? Math.round(weather.current.windSpeed) : "—"}<i> km/h</i></strong><small>{weather ? Math.round(weather.current.windDirection) + "° direction" : "Surface wind"}</small><Wind /></div>
+            <div className="ledger-reading"><span>PRESSURE</span><strong>{weather ? Math.round(weather.current.pressure) : "—"}<i> hPa</i></strong><small>Sea-level reference</small><Gauge /></div>
+            <div className="ledger-reading"><span>CLOUD COVER</span><strong>{weather ? Math.round(weather.current.cloudCover) + "%" : "—"}</strong><small>Sky coverage</small><Cloud /></div>
+            <div className="ledger-reading"><span>VISIBILITY</span><strong>{weather ? (weather.current.visibility / 1000).toFixed(1) : "—"}<i> km</i></strong><small>Atmospheric clarity</small><Eye /></div>
+            <div className="ledger-reading"><span>WIND GUSTS</span><strong>{weather ? Math.round(weather.current.windGust) : "—"}<i> km/h</i></strong><small>Peak gust conditions</small><Wind /></div>
+            <div className="ledger-reading"><span>RAINFALL</span><strong>{weather ? weather.current.precipitation.toFixed(1) : "—"}<i> mm</i></strong><small>Current precipitation</small><CloudRain /></div>
+          </div>
         </div>
-
-        <aside className="dashboard-side">
-          <section className="glass-panel sun-panel redesigned-sun">
-            <div className="panel-heading"><div><span className="section-kicker">DAYLIGHT INTELLIGENCE</span><h3>Sun path</h3></div><Sparkles size={17} className="muted-icon" /></div>
-            <div className="sun-arc"><div className="arc-line" /><div className="sun-point"><Sun size={20} /></div><div className="arc-horizon" /></div>
-            <div className="sun-times">
+        <section className="hourly-observatory" id="forecast">
+          <div className="observatory-heading"><div><span className="section-kicker">02 / THE NEXT HOURS</span><h3>A day in motion</h3></div><span>18-HOUR OUTLOOK</span></div>
+          <div className="hourly-ribbon">
+            {hourly.map((item, index) => <div className={"ribbon-hour " + (index === 0 ? "ribbon-current" : "")} key={item.time}>
+              <span className="ribbon-time">{index === 0 ? "NOW" : formatHour(item.time)}</span>
+              <div className="ribbon-weather"><WeatherIcon code={item.code} isDay={true} size={23} /></div>
+              <strong>{Math.round(item.temperature)}°</strong>
+              <span className="ribbon-rain"><Droplets size={11} />{Math.round(item.precipitationProbability)}%</span>
+              <div className="ribbon-track"><i style={{ height: Math.max(12, Math.min(100, (item.temperature / 45) * 100)) + "%" }} /></div>
+            </div>)}
+          </div>
+          <p className="observatory-note"><Activity size={14} /> Forecast values are model-based and update as new data becomes available.</p>
+        </section>
+      </section>
+      <section className="forecast-atlas" id="week">
+        <div className="atlas-title"><span className="section-kicker">03 / THE DAYS AHEAD</span><h2>Seven days, <em>at a glance.</em></h2><p>Temperature, rain probability and daily conditions.</p></div>
+        <div className="atlas-list">
+          {weather?.daily.map((item, index) => <div className="atlas-day" key={item.date}>
+            <div className="atlas-date"><strong>{formatDay(item.date, index)}</strong><small>{new Date(item.date + "T12:00:00").toLocaleDateString([], { month: "short", day: "numeric" })}</small></div>
+            <div className="atlas-condition"><WeatherIcon code={item.code} size={23} /><span>{describeWeather(item.code)}</span></div>
+            <div className="atlas-rain"><Droplets size={13} /><span>{Math.round(item.precipitationProbability)}%</span></div>
+            <div className="atlas-temperature"><strong>{Math.round(item.high)}°</strong><div><i style={{ width: Math.max(14, Math.min(100, (item.high - item.low) * 5)) + "%" }} /></div><span>{Math.round(item.low)}°</span></div>
+            <div className="atlas-uv"><small>UV INDEX</small><strong>{Math.round(item.uv)}</strong></div>
+          </div>)}
+          {!weather && <div className="loading-row"><LoaderCircle className="spin" size={18} /> Loading the seven-day outlook</div>}
+        </div>
+      </section>
+      <section className="environment-atlas" id="intelligence">
+        <div className="environment-heading"><span className="section-kicker">04 / ENVIRONMENTAL INTELLIGENCE</span><h2>More than <em>the forecast.</em></h2><p>Daylight and environmental signals for the selected location.</p></div>
+        <div className="environment-layout">
+          <div className="daylight-feature">
+            <div className="environment-label"><Sun size={17} /><span>DAYLIGHT CYCLE</span></div>
+            <h3>The sun's journey</h3>
+            <div className="daylight-visual"><div className="daylight-arc" /><div className="daylight-sun"><Sun size={20} /></div><div className="daylight-ground" /></div>
+            <div className="daylight-times">
               <div><Sunrise size={17} /><span><small>SUNRISE</small><strong>{day ? formatClock(day.sunrise) : "—"}</strong></span></div>
               <div><Sunset size={17} /><span><small>SUNSET</small><strong>{day ? formatClock(day.sunset) : "—"}</strong></span></div>
             </div>
-          </section>
-
-          <section className="intelligence-section" id="intelligence">
-            <div className="side-section-heading"><span className="section-kicker">BEYOND THE FORECAST</span><h3>Environmental intelligence</h3></div>
-            <div className="intelligence-grid">
-              <div className="glass-panel intel-card">
-                <div className="intel-top"><span className="intel-icon"><Sun size={18} /></span><span className="section-kicker">ULTRAVIOLET</span></div>
-                <div className="intel-value">{day ? Math.round(day.uv) : "—"}<small> UV</small></div>
-                <strong>{uvLabel}</strong>
-                <div className="intel-track"><i style={{ width: `${Math.min(100, (day?.uv ?? 0) * 10)}%` }} /></div>
-                <p>Daily maximum UV index</p>
-              </div>
-              <div className="glass-panel intel-card">
-                <div className="intel-top"><span className="intel-icon"><Eye size={18} /></span><span className="section-kicker">AIR QUALITY</span></div>
-                <div className="intel-value">{air?.europeanAqi === undefined ? "—" : Math.round(air.europeanAqi)}<small> AQI</small></div>
-                <strong>{airLoading ? "Measuring..." : aqiLabel}</strong>
-                <div className="intel-track"><i style={{ width: `${Math.min(100, air?.europeanAqi ?? 0)}%` }} /></div>
-                <p>{air?.pm25 !== undefined ? `PM2.5 ${air.pm25.toFixed(1)} μg/m³ · PM10 ${air.pm10?.toFixed(1) ?? "—"} μg/m³` : "Air quality data when available"}</p>
-              </div>
-              <div className="glass-panel intel-card">
-                <div className="intel-top"><span className="intel-icon"><CloudRain size={18} /></span><span className="section-kicker">PRECIPITATION</span></div>
-                <div className="intel-value">{day ? Math.round(day.precipitationProbability) : "—"}<small> %</small></div>
-                <strong>Rain probability</strong>
-                <div className="intel-track"><i style={{ width: `${day?.precipitationProbability ?? 0}%` }} /></div>
-                <p>Maximum daily precipitation probability</p>
-              </div>
-            </div>
-          </section>
-        </aside>
-      </div>
-
-      <section className="notice-panel">
-        <div className="notice-icon"><Activity size={18} /></div>
-        <div><strong>Weather data, with context.</strong><p>Forecasts and environmental readings are supplied by Open-Meteo. They are informational model outputs, not official emergency warnings.</p></div>
-        <span className="data-source">OPEN-METEO</span>
+          </div>
+          <div className="environment-readouts">
+            <div className="environment-readout"><div className="environment-label"><Sun size={16} /><span>ULTRAVIOLET INDEX</span></div><strong>{day ? Math.round(day.uv) : "—"}<small> / 11+</small></strong><span className="environment-status">{uvLabel}</span><div className="environment-meter"><i style={{ width: Math.min(100, (day?.uv ?? 0) * 10) + "%" }} /></div><p>Daily maximum UV intensity</p></div>
+            <div className="environment-readout"><div className="environment-label"><Activity size={16} /><span>AIR QUALITY</span></div><strong>{air?.europeanAqi === undefined ? "—" : Math.round(air.europeanAqi)}<small> AQI</small></strong><span className="environment-status">{airLoading ? "Measuring..." : aqiLabel}</span><div className="environment-meter"><i style={{ width: Math.min(100, air?.europeanAqi ?? 0) + "%" }} /></div><p>{air?.pm25 !== undefined ? "PM2.5 " + air.pm25.toFixed(1) + " μg/m³ · PM10 " + (air.pm10?.toFixed(1) ?? "—") + " μg/m³" : "Air quality data when available"}</p></div>
+            <div className="environment-readout"><div className="environment-label"><CloudRain size={16} /><span>PRECIPITATION CHANCE</span></div><strong>{day ? Math.round(day.precipitationProbability) : "—"}<small> %</small></strong><span className="environment-status">Daily probability</span><div className="environment-meter"><i style={{ width: (day?.precipitationProbability ?? 0) + "%" }} /></div><p>Maximum daily precipitation probability</p></div>
+          </div>
+        </div>
+      </section>
+      <section className="data-integrity-note">
+        <div className="integrity-symbol"><Activity size={18} /></div>
+        <div><span>DATA & CONTEXT</span><strong>Understand the conditions. Not just the numbers.</strong><p>Forecasts and environmental readings are supplied by Open-Meteo. They are informational model outputs, not official emergency warnings.</p></div>
+        <span className="integrity-source">OPEN-METEO</span>
       </section>
 
       <footer className="footer" id="settings">
