@@ -252,86 +252,90 @@ function App() {
         </div>
       </section>
 
-      <section className="section-heading">
-        <div><span className="section-kicker">THE CONDITIONS</span><h2>Atmospheric overview<span>.</span></h2></div>
-        <button className="refresh-button" onClick={() => loadPlace(place, true)} disabled={refreshing || loading}>{refreshing ? <LoaderCircle size={15} className="spin" /> : <RefreshCw size={15} />} UPDATE</button>
-      </section>
+      <div className="dashboard-layout">
+        <div className="dashboard-main">
+          <section className="dashboard-section-title">
+            <div><span className="section-kicker">LIVE CONDITIONS</span><h2>Atmospheric readings<span>.</span></h2><p>Real-time measurements from the selected location.</p></div>
+            <button className="refresh-button" onClick={() => loadPlace(place, true)} disabled={refreshing || loading}>{refreshing ? <LoaderCircle size={15} className="spin" /> : <RefreshCw size={15} />} UPDATE</button>
+          </section>
 
-      <section className="metrics-grid" id="conditions">
-        <Metric icon={<Thermometer />} label="FEELS LIKE" value={weather ? `${Math.round(weather.current.apparent)}°` : "—"} detail="Perceived temperature" />
-        <Metric icon={<Droplets />} label="HUMIDITY" value={weather ? `${Math.round(weather.current.humidity)}%` : "—"} detail="Relative moisture" />
-        <Metric icon={<Wind />} label="WIND SPEED" value={weather ? `${Math.round(weather.current.windSpeed)}` : "—"} unit="km/h" detail={weather ? `${Math.round(weather.current.windDirection)}° direction` : "Surface wind"} />
-        <Metric icon={<Gauge />} label="PRESSURE" value={weather ? `${Math.round(weather.current.pressure)}` : "—"} unit="hPa" detail="Sea-level reference" />
-        <Metric icon={<Cloud />} label="CLOUD COVER" value={weather ? `${Math.round(weather.current.cloudCover)}%` : "—"} detail="Sky coverage" />
-        <Metric icon={<Eye />} label="VISIBILITY" value={weather ? `${(weather.current.visibility / 1000).toFixed(1)}` : "—"} unit="km" detail="Atmospheric clarity" />
-        <Metric icon={<Wind />} label="WIND GUSTS" value={weather ? `${Math.round(weather.current.windGust)}` : "—"} unit="km/h" detail="Peak gust conditions" />
-        <Metric icon={<Droplets />} label="CURRENT RAIN" value={weather ? `${weather.current.precipitation.toFixed(1)}` : "—"} unit="mm" detail="Measured precipitation" />
-      </section>
+          <section className="metrics-grid" id="conditions">
+            <Metric icon={<Thermometer />} label="FEELS LIKE" value={weather ? `${Math.round(weather.current.apparent)}°` : "—"} detail="Perceived temperature" />
+            <Metric icon={<Droplets />} label="HUMIDITY" value={weather ? `${Math.round(weather.current.humidity)}%` : "—"} detail="Relative moisture" />
+            <Metric icon={<Wind />} label="WIND SPEED" value={weather ? `${Math.round(weather.current.windSpeed)}` : "—"} unit="km/h" detail={weather ? `${Math.round(weather.current.windDirection)}° direction` : "Surface wind"} />
+            <Metric icon={<Gauge />} label="PRESSURE" value={weather ? `${Math.round(weather.current.pressure)}` : "—"} unit="hPa" detail="Sea-level reference" />
+            <Metric icon={<Cloud />} label="CLOUD COVER" value={weather ? `${Math.round(weather.current.cloudCover)}%` : "—"} detail="Sky coverage" />
+            <Metric icon={<Eye />} label="VISIBILITY" value={weather ? `${(weather.current.visibility / 1000).toFixed(1)}` : "—"} unit="km" detail="Atmospheric clarity" />
+            <Metric icon={<Wind />} label="WIND GUSTS" value={weather ? `${Math.round(weather.current.windGust)}` : "—"} unit="km/h" detail="Peak gust conditions" />
+            <Metric icon={<Droplets />} label="CURRENT RAIN" value={weather ? `${weather.current.precipitation.toFixed(1)}` : "—"} unit="mm" detail="Measured precipitation" />
+          </section>
 
-      <section className="content-grid" id="forecast">
-        <div className="glass-panel forecast-panel">
-          <div className="panel-heading"><div><span className="section-kicker">THE NEXT HOURS</span><h3>Forecast flow</h3></div><span className="panel-tag">18H OUTLOOK</span></div>
-          <div className="hourly-strip">
-            {hourly.map((item, index) => <div className={`hour-item ${index === 0 ? "hour-now" : ""}`} key={item.time}>
-              <span className="hour-time">{index === 0 ? "NOW" : formatHour(item.time)}</span>
-              <span className="hour-icon"><WeatherIcon code={item.code} isDay={true} size={21} /></span>
-              <strong>{Math.round(item.temperature)}°</strong>
-              <span className="rain-chance"><Droplets size={11} /> {Math.round(item.precipitationProbability)}%</span>
-            </div>)}
-          </div>
-          <div className="forecast-footnote"><Activity size={14} /> Forecast values are model-based and update as new data becomes available.</div>
+          <section className="glass-panel forecast-panel redesigned-forecast" id="forecast">
+            <div className="panel-heading"><div><span className="section-kicker">HOURLY WEATHER TIMELINE</span><h3>How the day unfolds</h3></div><span className="panel-tag">NEXT 18 HOURS</span></div>
+            <div className="hourly-strip">
+              {hourly.map((item, index) => <div className={`hour-item ${index === 0 ? "hour-now" : ""}`} key={item.time}>
+                <span className="hour-time">{index === 0 ? "NOW" : formatHour(item.time)}</span>
+                <span className="hour-icon"><WeatherIcon code={item.code} isDay={true} size={21} /></span>
+                <strong>{Math.round(item.temperature)}°</strong>
+                <span className="rain-chance"><Droplets size={11} /> {Math.round(item.precipitationProbability)}%</span>
+              </div>)}
+            </div>
+            <div className="forecast-footnote"><Activity size={14} /> Forecast values are model-based and update as new data becomes available.</div>
+          </section>
+
+          <section className="glass-panel week-panel" id="week">
+            <div className="panel-heading"><div><span className="section-kicker">THE DAYS AHEAD</span><h3>Seven-day forecast</h3></div><span className="panel-tag">7 DAYS</span></div>
+            <div className="week-list">
+              {weather?.daily.map((item, index) => <div className="week-row" key={item.date}>
+                <div className="week-day"><strong>{formatDay(item.date, index)}</strong><small>{new Date(`${item.date}T12:00:00`).toLocaleDateString([], { month: "short", day: "numeric" })}</small></div>
+                <div className="week-condition"><WeatherIcon code={item.code} size={20} /><span>{describeWeather(item.code)}</span></div>
+                <div className="week-rain"><Droplets size={13} /> {Math.round(item.precipitationProbability)}%</div>
+                <div className="week-range"><span>{Math.round(item.low)}°</span><div><i style={{ left: "0%", width: `${Math.max(14, Math.min(100, (item.high - item.low) * 5))}%` }} /></div><strong>{Math.round(item.high)}°</strong></div>
+                <div className="week-uv">UV <strong>{Math.round(item.uv)}</strong></div>
+              </div>)}
+              {!weather && <div className="loading-row"><LoaderCircle className="spin" size={18} /> Loading the seven-day outlook</div>}
+            </div>
+          </section>
         </div>
 
-        <div className="glass-panel sun-panel">
-          <div className="panel-heading"><div><span className="section-kicker">DAYLIGHT CYCLE</span><h3>Sun path</h3></div><Sparkles size={17} className="muted-icon" /></div>
-          <div className="sun-arc"><div className="arc-line" /><div className="sun-point"><Sun size={20} /></div><div className="arc-horizon" /></div>
-          <div className="sun-times">
-            <div><Sunrise size={17} /><span><small>SUNRISE</small><strong>{day ? formatClock(day.sunrise) : "—"}</strong></span></div>
-            <div><Sunset size={17} /><span><small>SUNSET</small><strong>{day ? formatClock(day.sunset) : "—"}</strong></span></div>
-          </div>
-        </div>
-      </section>
+        <aside className="dashboard-side">
+          <section className="glass-panel sun-panel redesigned-sun">
+            <div className="panel-heading"><div><span className="section-kicker">DAYLIGHT INTELLIGENCE</span><h3>Sun path</h3></div><Sparkles size={17} className="muted-icon" /></div>
+            <div className="sun-arc"><div className="arc-line" /><div className="sun-point"><Sun size={20} /></div><div className="arc-horizon" /></div>
+            <div className="sun-times">
+              <div><Sunrise size={17} /><span><small>SUNRISE</small><strong>{day ? formatClock(day.sunrise) : "—"}</strong></span></div>
+              <div><Sunset size={17} /><span><small>SUNSET</small><strong>{day ? formatClock(day.sunset) : "—"}</strong></span></div>
+            </div>
+          </section>
 
-      <section className="glass-panel week-panel" id="week">
-        <div className="panel-heading"><div><span className="section-kicker">AHEAD OF THE ATMOSPHERE</span><h3>Seven-day outlook</h3></div><span className="panel-tag">7 DAYS</span></div>
-        <div className="week-list">
-          {weather?.daily.map((item, index) => <div className="week-row" key={item.date}>
-            <div className="week-day"><strong>{formatDay(item.date, index)}</strong><small>{new Date(`${item.date}T12:00:00`).toLocaleDateString([], { month: "short", day: "numeric" })}</small></div>
-            <div className="week-condition"><WeatherIcon code={item.code} size={20} /><span>{describeWeather(item.code)}</span></div>
-            <div className="week-rain"><Droplets size={13} /> {Math.round(item.precipitationProbability)}%</div>
-            <div className="week-range"><span>{Math.round(item.low)}°</span><div><i style={{ left: "0%", width: `${Math.max(14, Math.min(100, (item.high - item.low) * 5))}%` }} /></div><strong>{Math.round(item.high)}°</strong></div>
-            <div className="week-uv">UV <strong>{Math.round(item.uv)}</strong></div>
-          </div>)}
-          {!weather && <div className="loading-row"><LoaderCircle className="spin" size={18} /> Loading the seven-day outlook</div>}
-        </div>
-      </section>
-
-      <section className="section-heading intelligence-heading">
-        <div><span className="section-kicker">BEYOND THE FORECAST</span><h2>Environmental intelligence<span>.</span></h2></div>
-      </section>
-      <section className="intelligence-grid" id="intelligence">
-        <div className="glass-panel intel-card">
-          <div className="intel-top"><span className="intel-icon"><Sun size={18} /></span><span className="section-kicker">ULTRAVIOLET</span></div>
-          <div className="intel-value">{day ? Math.round(day.uv) : "—"}<small> UV</small></div>
-          <strong>{uvLabel}</strong>
-          <div className="intel-track"><i style={{ width: `${Math.min(100, (day?.uv ?? 0) * 10)}%` }} /></div>
-          <p>Daily maximum UV index</p>
-        </div>
-        <div className="glass-panel intel-card">
-          <div className="intel-top"><span className="intel-icon"><Eye size={18} /></span><span className="section-kicker">AIR QUALITY</span></div>
-          <div className="intel-value">{air?.europeanAqi === undefined ? "—" : Math.round(air.europeanAqi)}<small> AQI</small></div>
-          <strong>{airLoading ? "Measuring..." : aqiLabel}</strong>
-          <div className="intel-track"><i style={{ width: `${Math.min(100, air?.europeanAqi ?? 0)}%` }} /></div>
-          <p>{air?.pm25 !== undefined ? `PM2.5 ${air.pm25.toFixed(1)} μg/m³ · PM10 ${air.pm10?.toFixed(1) ?? "—"} μg/m³` : "Air quality data when available"}</p>
-        </div>
-        <div className="glass-panel intel-card">
-          <div className="intel-top"><span className="intel-icon"><CloudRain size={18} /></span><span className="section-kicker">PRECIPITATION</span></div>
-          <div className="intel-value">{day ? Math.round(day.precipitationProbability) : "—"}<small> %</small></div>
-          <strong>Rain probability</strong>
-          <div className="intel-track"><i style={{ width: `${day?.precipitationProbability ?? 0}%` }} /></div>
-          <p>Maximum daily precipitation probability</p>
-        </div>
-      </section>
+          <section className="intelligence-section" id="intelligence">
+            <div className="side-section-heading"><span className="section-kicker">BEYOND THE FORECAST</span><h3>Environmental intelligence</h3></div>
+            <div className="intelligence-grid">
+              <div className="glass-panel intel-card">
+                <div className="intel-top"><span className="intel-icon"><Sun size={18} /></span><span className="section-kicker">ULTRAVIOLET</span></div>
+                <div className="intel-value">{day ? Math.round(day.uv) : "—"}<small> UV</small></div>
+                <strong>{uvLabel}</strong>
+                <div className="intel-track"><i style={{ width: `${Math.min(100, (day?.uv ?? 0) * 10)}%` }} /></div>
+                <p>Daily maximum UV index</p>
+              </div>
+              <div className="glass-panel intel-card">
+                <div className="intel-top"><span className="intel-icon"><Eye size={18} /></span><span className="section-kicker">AIR QUALITY</span></div>
+                <div className="intel-value">{air?.europeanAqi === undefined ? "—" : Math.round(air.europeanAqi)}<small> AQI</small></div>
+                <strong>{airLoading ? "Measuring..." : aqiLabel}</strong>
+                <div className="intel-track"><i style={{ width: `${Math.min(100, air?.europeanAqi ?? 0)}%` }} /></div>
+                <p>{air?.pm25 !== undefined ? `PM2.5 ${air.pm25.toFixed(1)} μg/m³ · PM10 ${air.pm10?.toFixed(1) ?? "—"} μg/m³` : "Air quality data when available"}</p>
+              </div>
+              <div className="glass-panel intel-card">
+                <div className="intel-top"><span className="intel-icon"><CloudRain size={18} /></span><span className="section-kicker">PRECIPITATION</span></div>
+                <div className="intel-value">{day ? Math.round(day.precipitationProbability) : "—"}<small> %</small></div>
+                <strong>Rain probability</strong>
+                <div className="intel-track"><i style={{ width: `${day?.precipitationProbability ?? 0}%` }} /></div>
+                <p>Maximum daily precipitation probability</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
 
       <section className="notice-panel">
         <div className="notice-icon"><Activity size={18} /></div>
