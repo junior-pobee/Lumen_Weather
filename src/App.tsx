@@ -225,14 +225,22 @@ function App() {
           <div className="globe-topline"><span>3D ATMOSPHERIC OVERVIEW</span><span><i /> LIVE MODEL</span></div>
           <div className="globe-orbit globe-orbit-one" />
           <div className="globe-orbit globe-orbit-two" />
-          <div className="weather-orb" aria-hidden="true">
-            <div className="orb-atmosphere" />
-            <div className="orb-surface" />
-            <div className="orb-land" />
-            <div className="orb-cloud-layer orb-cloud-one" />
-            <div className="orb-cloud-layer orb-cloud-two" />
-            <div className="orb-light" />
-            <div className="orb-shade" />
+          <div className={`weather-scene scene-${mood}`} aria-hidden="true">
+            {mood === "sun" && <div className="scene-sun"><div className="sun-core" /><div className="sun-corona" /><div className="sun-highlight" /></div>}
+            {mood === "night" && <div className="scene-moon"><div className="moon-craters" /><div className="moon-highlight" /></div>}
+            {(mood === "cloud" || mood === "rain" || mood === "storm") && <div className="scene-cloud">
+              <div className="cloud-shadow" />
+              <div className="cloud-puff puff-one" />
+              <div className="cloud-puff puff-two" />
+              <div className="cloud-puff puff-three" />
+              <div className="cloud-puff puff-four" />
+              <div className="cloud-puff puff-five" />
+              <div className="cloud-highlight" />
+              {mood === "rain" && <div className="rain-streaks"><i /><i /><i /><i /><i /><i /></div>}
+              {mood === "storm" && <><div className="storm-flash" /><div className="lightning-bolt" /></>}
+            </div>}
+            <div className="scene-halo" />
+            <div className="scene-floor" />
           </div>
           <div className="globe-stat globe-stat-left"><small>LOCAL TIME</small><strong>{localTime}</strong><span>{now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })}</span></div>
           <div className="globe-stat globe-stat-right"><small>WIND SPEED</small><strong>{weather ? Math.round(weather.current.windSpeed) : "—"} <em>km/h</em></strong><span>{weather ? Math.round(weather.current.windDirection) + "° direction" : "Awaiting data"}</span></div>
