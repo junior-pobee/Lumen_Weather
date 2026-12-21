@@ -39,6 +39,8 @@ function App() {
   const [results, setResults] = useState<Place[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [screen, setScreen] = useState<"weather" | "forecast" | "map">("weather");
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [temperatureUnit, setTemperatureUnit] = useState<"C" | "F">("C");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState<string[]>(() => {
@@ -107,6 +109,7 @@ function App() {
   const uvLabel = uv <= 2 ? "Low" : uv <= 5 ? "Moderate" : uv <= 7 ? "High" : uv <= 10 ? "Very high" : "Extreme";
   const rainHours = hourly.filter(item => item.precipitationProbability >= 35).length;
   const condition = weather ? describeWeather(weather.current.code) : "Rain Showers";
+  const temperature = (value: number) => Math.round(temperatureUnit === "C" ? value : value * 9 / 5 + 32) + "°" + temperatureUnit;
 
   return (
     <main className="weather-shell">
@@ -128,16 +131,28 @@ function App() {
 
           <section className="current-weather">
             <div className="weather-illustration"><WeatherIcon code={weather?.current.code ?? 80} size={68} isDay={weather?.current.isDay ?? true} /></div>
-            <div className="current-copy"><span className="condition-name">{loading ? "Updating weather" : condition}</span><strong>{loading ? "—" : Math.round(weather?.current.temperature ?? 0)}°C</strong><small>Feels like {loading ? "—" : Math.round(weather?.current.apparent ?? 0)}°</small></div>
+            <div className="current-copy"><span className="condition-name">{loading ? "Updating weather" : condition}</span><strong>{loading ? "—" : temperature(weather?.current.temperature ?? 0)}</strong><small>Feels like {loading ? "—" : temperature(weather?.current.apparent ?? 0)}</small></div>
           </section>
 
           <section className="metric-panel">
-            <div className="metric"><Wind /><strong>{weather ? Math.round(weather.current.windSpeed) + "km/h" : "—"}</strong><span>Wind</span></div>
-            <div className="metric"><Gauge /><strong>{weather ? Math.round(weather.current.pressure) + "hPa" : "—"}</strong><span>Pressure</span></div>
-            <div className="metric"><Sun /><strong>{day ? Math.round(day.uv) : "—"}</strong><span>UV</span></div>
-            <div className="metric"><Droplets /><strong>{weather ? weather.current.precipitation.toFixed(1) + "mm" : "—"}</strong><span>Precipitation</span></div>
+            <div className="metric"><Wind /><strong>{weather ? Math.round(weather.current.windSpeed) + " km/h" : "—"}</strong><span>Wind speed</span></div>
+            <div className="metric"><Gauge /><strong>{weather ? Math.round(weather.current.pressure) + " hPa" : "—"}</strong><span>Pressure</span></div>
+            <div className="metric"><Sun /><strong>{day ? Math.round(day.uv) + " · " + uvLabel : "—"}</strong><span>UV index</span></div>
+            <div className="metric"><Droplets /><strong>{weather ? weather.current.precipitation.toFixed(1) + " mm" : "—"}</strong><span>Precipitation</span></div>
             <div className="metric"><Activity /><strong>{air?.europeanAqi === undefined ? "—" : Math.round(air.europeanAqi)}</strong><span>Air quality</span></div>
-            <div className="metric"><Eye /><strong>{weather ? (weather.current.visibility / 1000).toFixed(1) + "km" : "—"}</strong><span>Visibility</span></div>
+            <div className="metric"><Eye /><strong>{weather ? (weather.current.visibility / 1000).toFixed(1) + " km" : "—"}</strong><span>Visibility</span></div>
+            <div className="metric"><Cloud /><strong>{weather ? Math.round(weather.current.cloudCover) + "%" : "—"}</strong><span>Cloud cover</span></div>
+            <div className="metric"><Wind /><strong>{weather ? Math.round(weather.current.windGust) + " km/h" : "—"}</strong><span>Wind gusts</span></div>
+            <div className="metric"><Compass /><strong>{weather ? Math.round(weather.current.windDirection) + "°" : "—"}</strong><span>Wind direction</span></div>
+            <div className="metric"><Thermometer /><strong>{weather ? temperature(weather.current.apparent) : "—"}</strong><span>Feels like</span></div>
+            <div className="metric"><Droplets /><strong>{weather ? Math.round(weather.current.humidity) + "%" : "—"}</strong><span>Humidity</span></div>
+            <div className="metric"><CloudRain /><strong>{day ? Math.round(day.precipitationProbability) + "%" : "—"}</strong><span>Rain chance</span></div>
+          </section>
+          <section className="detail-grid">
+            <article className="detail-card"><div className="detail-title"><CloudSun size={17} /> Today's outlook</div><strong>{condition}</strong><p>High {day ? temperature(day.high) : "—"} · Low {day ? temperature(day.low) : "—"}</p><span>Rain probability: {day ? Math.round(day.precipitationProbability) + "%" : "—"}</span></article>
+            <article className="detail-card"><div className="detail-title"><Sunrise size={17} /> Sun cycle</div><div className="detail-pair"><span>Sunrise<strong>{day ? clockLabel(day.sunrise) : "—"}</strong></span><span>Sunset<strong>{day ? clockLabel(day.sunset) : "—"}</strong></span></div></article>
+            <article className="detail-card"><div className="detail-title"><Wind size={17} /> Wind conditions</div><div className="detail-pair"><span>Speed<strong>{weather ? Math.round(weather.current.windSpeed) + " km/h" : "—"}</strong></span><span>Gusts<strong>{weather ? Math.round(weather.current.windGust) + " km/h" : "—"}</strong></span></div></article>
+            <article className="detail-card"><div className="detail-title"><Activity size={17} /> Air quality</div><strong>{air?.europeanAqi === undefined ? "Awaiting reading" : Math.round(air.europeanAqi) + " AQI"}</strong><p>US AQI: {air?.usAqi === undefined ? "—" : Math.round(air.usAqi)} · PM2.5: {air?.pm25 === undefined ? "—" : air.pm25.toFixed(1)}</p><span>PM10: {air?.pm10 === undefined ? "—" : air.pm10.toFixed(1)}</span></article>
           </section>
 
           <section className="sun-panel">
@@ -153,7 +168,7 @@ function App() {
             <div className="forecast-cloud"><CloudRain size={76} strokeWidth={1.2} /></div>
             <div className="temperature-gauge">
               <div className="gauge-ring"><div className="gauge-fill" /></div>
-              <strong>{loading ? "—" : Math.round(weather?.current.temperature ?? 0)}°</strong>
+              <strong>{loading ? "—" : temperature(weather?.current.temperature ?? 0)}</strong>
               <span className="gauge-low">{day ? Math.round(day.low) : "—"}°</span><span className="gauge-high">{day ? Math.round(day.high) : "—"}°</span>
             </div>
           </section>
@@ -182,13 +197,15 @@ function App() {
           </section>
         </>}
 
+        {settingsOpen && <div className="settings-backdrop" onClick={() => setSettingsOpen(false)}><section className="settings-panel" onClick={event => event.stopPropagation()}><div className="settings-heading"><div><span>PERSONALIZE</span><h2>Settings</h2></div><button onClick={() => setSettingsOpen(false)} aria-label="Close settings">×</button></div><div className="setting-row"><div><strong>Temperature unit</strong><small>Choose how temperatures appear</small></div><div className="unit-switch"><button className={temperatureUnit === "C" ? "selected" : ""} onClick={() => setTemperatureUnit("C")}>°C</button><button className={temperatureUnit === "F" ? "selected" : ""} onClick={() => setTemperatureUnit("F")}>°F</button></div></div><div className="setting-row"><div><strong>Current location</strong><small>Refresh weather for your location</small></div><button className="setting-action" onClick={() => { useMyLocation(); setSettingsOpen(false); }}><LocateFixed size={16} /> Locate</button></div><div className="setting-row"><div><strong>Saved locations</strong><small>{saved.length} saved places</small></div><button className="setting-action" onClick={() => { setSettingsOpen(false); setScreen("weather"); }}>View</button></div><p className="settings-note">Lumen Weather · Live weather information</p></section></div>}
+
         {error && <div className="inline-error">{error}</div>}
 
         <nav className="bottom-nav" aria-label="Weather navigation">
           <button className={screen === "weather" ? "nav-item active" : "nav-item"} onClick={() => setScreen("weather")}><span><Cloud size={18} /></span>{screen === "weather" && <b>Weather</b>}</button>
           <button className={screen === "forecast" ? "nav-item active" : "nav-item"} onClick={() => setScreen("forecast")}><span><Sun size={18} /></span>{screen === "forecast" && <b>Forecast</b>}</button>
           <button className={screen === "map" ? "nav-item active" : "nav-item"} onClick={() => setScreen("map")}><span><Map size={18} /></span>{screen === "map" && <b>Map</b>}</button>
-          <button className="nav-item" onClick={toggleSaved}><span><Settings size={18} /></span></button>
+          <button className={settingsOpen ? "nav-item active" : "nav-item"} onClick={() => setSettingsOpen(true)} aria-label="Open settings"><span><Settings size={18} /></span></button>
         </nav>
       </div>
     </main>
