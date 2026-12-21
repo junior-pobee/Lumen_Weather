@@ -3049,3 +3049,115 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     transition: none;
   }
 }
+
+.weather-console, .forecast-atlas, .environment-atlas { position:relative; width:100%; margin:78px 0 0; color:#eaf2fb; }
+.console-heading { display:flex; align-items:end; justify-content:space-between; padding-bottom:26px; border-bottom:1px solid rgba(170,204,233,.2); }
+.console-heading h2, .atlas-title h2, .environment-heading h2 { margin:13px 0 0; color:#f0f6fc; font-size:clamp(34px,5vw,58px); font-weight:400; letter-spacing:-.075em; line-height:1; }
+.console-heading h2 em, .atlas-title h2 em, .environment-heading h2 em { color:#7eafd4; font-style:normal; }
+.console-refresh { display:inline-flex; align-items:center; gap:10px; padding:12px 0; border:0; border-bottom:1px solid rgba(132,192,239,.55); border-radius:0; color:#b4d7f1; background:transparent; font-size:9px; letter-spacing:.16em; }
+.reading-ledger { display:grid; grid-template-columns:minmax(160px,.65fr) minmax(0,2fr); gap:clamp(25px,6vw,90px); padding:30px 0 42px; border-bottom:1px solid rgba(170,204,233,.16); }
+.ledger-intro > span { color:#7da9cb; font-size:9px; font-weight:700; letter-spacing:.2em; }
+.ledger-intro p { max-width:200px; margin-top:16px; color:#8198ae; font-size:12px; line-height:1.7; }
+.ledger-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:22px; row-gap:0; }
+.ledger-reading { position:relative; min-height:150px; padding:14px 20px 18px 0; border-top:1px solid rgba(159,192,220,.17); }
+.ledger-reading > span { color:#86a0b9; font-size:8px; font-weight:700; letter-spacing:.16em; }
+.ledger-reading > strong { display:block; margin-top:19px; color:#eff7fd; font-size:clamp(30px,3.1vw,42px); font-weight:350; letter-spacing:-.065em; }
+.ledger-reading > strong i { color:#8da9c1; font-size:11px; font-style:normal; letter-spacing:0; }
+.ledger-reading > small { display:block; margin-top:7px; color:#718aa3; font-size:10px; }
+.ledger-reading > svg { position:absolute; top:10px; right:0; width:17px; height:17px; color:#83bce5; stroke-width:1.35; }
+.hourly-observatory { padding:42px 0 38px; border-bottom:1px solid rgba(170,204,233,.16); }
+.observatory-heading { display:flex; align-items:end; justify-content:space-between; }
+.observatory-heading h3 { margin-top:11px; color:#edf5fc; font-size:clamp(25px,3vw,36px); font-weight:400; letter-spacing:-.06em; }
+.observatory-heading > span { color:#7c9ab5; font-size:9px; letter-spacing:.16em; }
+.hourly-ribbon { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(64px,1fr); overflow-x:auto; gap:0; margin-top:29px; padding-bottom:8px; scrollbar-width:thin; scrollbar-color:rgba(124,176,217,.35) transparent; }
+.ribbon-hour { position:relative; display:flex; min-height:175px; align-items:center; flex-direction:column; gap:11px; padding:13px 4px 0; border-left:1px solid rgba(157,190,219,.13); }
+.ribbon-hour:first-child { border-left:0; }
+.ribbon-current { background:linear-gradient(180deg,rgba(100,169,222,.12),transparent 75%); }
+.ribbon-time { color:#8099b1; font-size:9px; letter-spacing:.1em; }
+.ribbon-weather { display:grid; width:38px; height:38px; place-items:center; color:#b5dcf6; }
+.ribbon-hour > strong { color:#eff7fd; font-size:21px; font-weight:400; }
+.ribbon-rain { display:flex; align-items:center; gap:4px; color:#80afd1; font-size:9px; }
+.ribbon-track { position:absolute; bottom:0; left:50%; width:3px; height:24px; overflow:hidden; transform:translateX(-50%); background:rgba(129,164,195,.13); }
+.ribbon-track i { position:absolute; right:0; bottom:0; left:0; background:linear-gradient(0deg,#477ba4,#a8d8f4); }
+.observatory-note { display:flex; align-items:center; gap:8px; margin-top:18px; color:#728ba3; font-size:10px; }
+.observatory-note svg { color:#8cbfe3; }
+.forecast-atlas { display:grid; grid-template-columns:minmax(210px,.72fr) minmax(0,1.6fr); gap:clamp(30px,7vw,110px); padding:52px 0 58px; border-bottom:1px solid rgba(170,204,233,.16); }
+.atlas-title h2, .environment-heading h2 { font-size:clamp(31px,4.1vw,48px); line-height:1.05; }
+.atlas-title p, .environment-heading p { max-width:280px; margin-top:16px; color:#8097ad; font-size:12px; line-height:1.7; }
+.atlas-day { display:grid; grid-template-columns:minmax(78px,.8fr) minmax(105px,1.1fr) 55px minmax(120px,1.25fr) 48px; align-items:center; gap:12px; min-height:70px; border-bottom:1px solid rgba(157,190,219,.12); }
+.atlas-day:first-child { border-top:1px solid rgba(157,190,219,.12); }
+.atlas-date { display:flex; flex-direction:column; gap:4px; }
+.atlas-date strong { color:#e6f0f8; font-size:12px; font-weight:600; }
+.atlas-date small, .atlas-uv small { color:#738da5; font-size:9px; }
+.atlas-condition { display:flex; align-items:center; gap:9px; color:#a9d2ef; }
+.atlas-condition span { color:#8ca3b9; font-size:10px; }
+.atlas-rain { display:flex; align-items:center; gap:5px; color:#82b2d4; font-size:10px; }
+.atlas-temperature { display:flex; align-items:center; gap:8px; }
+.atlas-temperature strong, .atlas-temperature > span { color:#dceaf6; font-size:11px; font-weight:500; }
+.atlas-temperature > span { color:#8298ad; }
+.atlas-temperature div { position:relative; flex:1; height:3px; overflow:hidden; background:rgba(143,174,203,.15); }
+.atlas-temperature i { display:block; height:100%; background:linear-gradient(90deg,#4b7da5,#b2d9f2); }
+.atlas-uv { display:flex; align-items:flex-end; flex-direction:column; gap:4px; }
+.atlas-uv strong { color:#dbeaf6; font-size:12px; font-weight:500; }
+.environment-atlas { padding:52px 0 56px; border-bottom:1px solid rgba(170,204,233,.16); }
+.environment-heading { max-width:700px; }
+.environment-layout { display:grid; grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr); gap:clamp(36px,7vw,110px); margin-top:40px; }
+.daylight-feature { min-height:300px; padding:24px 26px 20px; border:1px solid rgba(146,188,222,.17); background:linear-gradient(145deg,rgba(23,51,77,.45),rgba(5,15,27,.15)); }
+.environment-label { display:flex; align-items:center; gap:9px; color:#8dbfe2; font-size:9px; font-weight:700; letter-spacing:.17em; }
+.daylight-feature h3 { margin-top:18px; color:#e8f3fc; font-size:23px; font-weight:400; letter-spacing:-.04em; }
+.daylight-visual { position:relative; height:105px; margin:18px 5px 0; overflow:hidden; }
+.daylight-arc { position:absolute; left:50%; bottom:-92px; width:210px; height:210px; border:1px solid rgba(128,187,229,.42); border-radius:50%; transform:translateX(-50%); }
+.daylight-sun { position:absolute; top:7px; left:50%; display:grid; width:38px; height:38px; place-items:center; border-radius:50%; color:#f1cf89; background:radial-gradient(circle,rgba(243,202,122,.22),transparent 70%); transform:translateX(-50%); }
+.daylight-ground { position:absolute; right:0; bottom:0; left:0; height:1px; background:linear-gradient(90deg,transparent,rgba(142,187,222,.45),transparent); }
+.daylight-times { display:flex; justify-content:space-between; padding-top:16px; border-top:1px solid rgba(146,188,222,.14); }
+.daylight-times > div { display:flex; align-items:center; gap:9px; color:#92c5e8; }
+.daylight-times span { display:flex; flex-direction:column; gap:4px; }
+.daylight-times small { color:#7d96ad; font-size:8px; letter-spacing:.15em; }
+.daylight-times strong { color:#e7f1f9; font-size:15px; font-weight:500; }
+.environment-readouts { display:flex; flex-direction:column; }
+.environment-readout { position:relative; padding:17px 0 19px; border-bottom:1px solid rgba(157,190,219,.14); }
+.environment-readout:first-child { padding-top:0; }
+.environment-readout > strong { display:inline-block; margin-top:14px; color:#edf6fc; font-size:35px; font-weight:350; letter-spacing:-.06em; }
+.environment-readout > strong small { color:#819ab1; font-size:12px; letter-spacing:0; }
+.environment-status { margin-left:13px; color:#a3c7e2; font-size:11px; }
+.environment-meter { height:3px; margin-top:11px; overflow:hidden; background:rgba(145,179,207,.13); }
+.environment-meter i { display:block; height:100%; background:linear-gradient(90deg,#4d84ad,#b6dff7); }
+.environment-readout p { margin-top:8px; color:#718aa2; font-size:10px; }
+.data-integrity-note { display:flex; align-items:center; gap:17px; margin:38px 0 0; padding:20px 0; border-top:1px solid rgba(170,204,233,.16); border-bottom:1px solid rgba(170,204,233,.16); }
+.integrity-symbol { display:grid; width:38px; height:38px; flex:0 0 38px; place-items:center; color:#8fc6eb; border:1px solid rgba(143,198,235,.23); border-radius:50%; }
+.data-integrity-note > div:nth-child(2) { display:flex; flex-direction:column; gap:5px; }
+.data-integrity-note > div:nth-child(2) > span { color:#80a9c9; font-size:8px; font-weight:700; letter-spacing:.18em; }
+.data-integrity-note strong { color:#dceaf5; font-size:12px; font-weight:600; }
+.data-integrity-note p { color:#748ba2; font-size:10px; line-height:1.6; }
+.integrity-source { margin-left:auto; color:#7da7c7; font-size:9px; letter-spacing:.15em; }
+@media (max-width:900px) {
+  .reading-ledger { grid-template-columns:1fr; gap:20px; }
+  .ledger-intro p { max-width:400px; margin-top:8px; }
+  .forecast-atlas { grid-template-columns:1fr; gap:24px; }
+}
+@media (max-width:680px) {
+  .weather-console, .forecast-atlas, .environment-atlas { margin-top:48px; }
+  .console-heading { align-items:flex-start; gap:14px; }
+  .console-heading h2, .atlas-title h2, .environment-heading h2 { font-size:35px; }
+  .console-refresh { gap:6px; font-size:8px; white-space:nowrap; }
+  .ledger-grid { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:18px; }
+  .ledger-reading { min-height:133px; padding-right:15px; }
+  .ledger-reading > strong { font-size:34px; }
+  .hourly-observatory { padding:32px 0; }
+  .observatory-heading > span { font-size:8px; }
+  .hourly-ribbon { grid-auto-columns:65px; }
+  .atlas-day { grid-template-columns:minmax(65px,.8fr) minmax(90px,1.1fr) 42px minmax(90px,1fr); gap:7px; min-height:66px; }
+  .atlas-condition span, .atlas-uv { display:none; }
+  .atlas-temperature { gap:5px; }
+  .atlas-temperature div { min-width:24px; }
+  .environment-layout { grid-template-columns:1fr; gap:28px; margin-top:27px; }
+  .daylight-feature { min-height:0; padding:21px; }
+  .data-integrity-note { align-items:flex-start; gap:12px; }
+  .integrity-source { display:none; }
+}
+@media (max-width:380px) {
+  .console-heading h2, .atlas-title h2, .environment-heading h2 { font-size:31px; }
+  .console-refresh span { max-width:65px; white-space:normal; text-align:left; }
+  .atlas-day { grid-template-columns:60px 25px 40px minmax(72px,1fr); }
+  .atlas-condition svg { width:19px; }
+}
