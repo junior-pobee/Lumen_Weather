@@ -1159,3 +1159,96 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .globe-orbit-two, .orb-cloud-layer { animation: none; }
 }
+
+
+.weather-scene {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 48%;
+  width: min(100%, 490px);
+  height: min(100%, 390px);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  perspective: 900px;
+}
+.scene-halo {
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(145,190,235,.12), rgba(95,145,200,.045) 45%, transparent 72%);
+  filter: blur(16px);
+  z-index: -1;
+}
+.scene-floor {
+  position: absolute;
+  bottom: 15%;
+  width: 68%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(4,10,20,.34), transparent 72%);
+  filter: blur(12px);
+  transform: rotateX(68deg);
+}
+.scene-sun {
+  position: relative;
+  width: clamp(150px, 19vw, 218px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateY(-4px);
+  background: radial-gradient(circle at 31% 27%, #fff8d9 0 4%, #ffe9a4 17%, #ffc45e 47%, #ed8c32 78%, #a84b20 100%);
+  box-shadow: inset -23px -18px 36px rgba(114,49,13,.42), inset 12px 10px 23px rgba(255,255,226,.65), 0 0 26px rgba(255,186,83,.35), 0 0 75px rgba(255,168,69,.23);
+  animation: celestial-float 8s ease-in-out infinite;
+}
+.sun-core { position:absolute; inset:0; border-radius:50%; background: radial-gradient(ellipse at 35% 32%, rgba(255,255,255,.42), transparent 34%), radial-gradient(ellipse at 65% 72%, rgba(153,64,17,.22), transparent 42%); }
+.sun-corona { position:absolute; inset:-24%; border-radius:50%; background:radial-gradient(circle, transparent 53%, rgba(255,193,102,.17) 61%, rgba(255,177,76,.08) 69%, transparent 76%); filter:blur(8px); }
+.sun-highlight { position:absolute; inset:8% 12% 52% 13%; border-radius:50%; background:linear-gradient(145deg,rgba(255,255,255,.43),transparent 72%); filter:blur(10px); }
+.scene-moon {
+  position:relative;
+  width:clamp(145px,18vw,205px);
+  aspect-ratio:1;
+  border-radius:50%;
+  transform:translateY(-4px);
+  background:radial-gradient(circle at 30% 25%,#f7f5e8 0 5%,#d9dce1 28%,#a6afbd 65%,#657184 100%);
+  box-shadow:inset -24px -17px 38px rgba(20,29,48,.62),inset 10px 8px 22px rgba(255,255,255,.55),0 0 44px rgba(166,191,232,.18);
+  animation:celestial-float 9s ease-in-out infinite;
+}
+.moon-craters { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 28% 42%,rgba(76,87,103,.26) 0 5%,transparent 6%),radial-gradient(circle at 65% 27%,rgba(73,84,100,.22) 0 8%,transparent 9%),radial-gradient(circle at 61% 67%,rgba(67,78,94,.2) 0 6%,transparent 7%),radial-gradient(circle at 39% 73%,rgba(255,255,255,.17) 0 9%,transparent 10%),radial-gradient(circle at 76% 49%,rgba(67,78,94,.18) 0 4%,transparent 5%); }
+.moon-highlight { position:absolute; inset:5% 8% 55% 8%; border-radius:50%; background:linear-gradient(145deg,rgba(255,255,255,.52),transparent 80%); filter:blur(8px); }
+.scene-cloud { position:relative; width:clamp(230px,31vw,330px); height:220px; transform:translateY(-1px); filter:drop-shadow(0 25px 28px rgba(0,0,0,.24)); animation:cloud-float 8s ease-in-out infinite; }
+.cloud-puff { position:absolute; border-radius:50%; background:radial-gradient(ellipse at 32% 24%,#fff 0 7%,#e8eef4 32%,#aab8c8 72%,#65778d 100%); box-shadow:inset -16px -13px 22px rgba(53,69,88,.3),inset 9px 7px 17px rgba(255,255,255,.75); }
+.puff-one { width:46%;height:58%;left:9%;top:35%; }
+.puff-two { width:51%;height:72%;left:28%;top:9%; }
+.puff-three { width:45%;height:58%;left:52%;top:33%; }
+.puff-four { width:35%;height:43%;left:2%;top:49%; }
+.puff-five { width:34%;height:42%;left:65%;top:49%; }
+.cloud-shadow { position:absolute;left:10%;right:8%;bottom:14%;height:32%;border-radius:50%;background:linear-gradient(90deg,#53677f,#8597aa 50%,#34475f);filter:blur(13px);opacity:.82; }
+.cloud-highlight { position:absolute;left:25%;top:18%;width:45%;height:18%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(13px); }
+.scene-cloud .puff-two { background:radial-gradient(ellipse at 32% 22%,#fff 0 5%,#dce5ed 34%,#7f91a6 76%,#46596f 100%); }
+.scene-rain .cloud-puff,.scene-storm .cloud-puff { background:radial-gradient(ellipse at 32% 24%,#9aaabd 0 6%,#64788f 38%,#35495f 76%,#1d2b3d 100%); box-shadow:inset -16px -13px 22px rgba(5,13,25,.48),inset 9px 7px 17px rgba(221,235,248,.22); }
+.scene-rain .cloud-shadow,.scene-storm .cloud-shadow { background:#101d2c;opacity:.95; }
+.rain-streaks { position:absolute;left:18%;right:15%;top:75%;height:70px;display:flex;justify-content:space-around; }
+.rain-streaks i { width:3px;height:29px;border-radius:5px;background:linear-gradient(#bfe5ff,rgba(120,182,226,.05));transform:rotate(15deg);opacity:.8; }
+.rain-streaks i:nth-child(2n) { margin-top:17px;height:22px; }
+.scene-storm .cloud-puff { background:radial-gradient(ellipse at 32% 24%,#75869a 0 6%,#45566b 38%,#253447 76%,#111d2d 100%); }
+.storm-flash { position:absolute;left:48%;top:66%;width:60px;height:65px;background:rgba(161,211,255,.2);filter:blur(20px); }
+.lightning-bolt { position:absolute;z-index:4;left:49%;top:63%;width:35px;height:75px;background:linear-gradient(180deg,#fffbdc,#8bd6ff);clip-path:polygon(52% 0,100% 0,64% 42%,94% 42%,22% 100%,40% 53%,8% 53%);filter:drop-shadow(0 0 12px #8bd6ff); }
+.scene-cloud .scene-floor { opacity:.5; }
+.scene-sun .scene-halo { background:radial-gradient(circle,rgba(255,192,94,.2),rgba(255,171,76,.07) 48%,transparent 72%); }
+.scene-night .scene-halo { background:radial-gradient(circle,rgba(169,190,239,.16),transparent 72%); }
+.scene-rain .scene-halo,.scene-storm .scene-halo { background:radial-gradient(circle,rgba(113,155,198,.16),transparent 72%); }
+@keyframes celestial-float { 0%,100%{transform:translateY(-5px)}50%{transform:translateY(7px)} }
+@keyframes cloud-float { 0%,100%{transform:translateY(-3px) rotate(-1deg)}50%{transform:translateY(6px) rotate(1deg)} }
+@media(max-width:760px) {
+  .weather-scene { top:46%; height:88%; }
+  .scene-sun { width:clamp(120px,38vw,165px); }
+  .scene-moon { width:clamp(116px,36vw,155px); }
+  .scene-cloud { width:clamp(210px,65vw,270px);height:180px; }
+  .scene-floor { bottom:14%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scene-sun,.scene-moon,.scene-cloud { animation:none; }
+}
