@@ -78,7 +78,7 @@ a { color: inherit; text-decoration: none; }
 .art-index, .art-legend { position: absolute; z-index: 8; right: 22px; left: 22px; display: flex; justify-content: space-between; color: rgba(27,48,41,.68); font: 9px var(--mono); letter-spacing: .12em; }
 .art-index { top: 22px; }
 .art-legend { bottom: 20px; padding-top: 13px; border-top: 1px solid rgba(30,55,46,.28); }
-.art-sun { position: absolute; z-index: 2; top: 19%; left: 53%; width: clamp(125px,15vw,205px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 31%,#fff1b8 0 5%,#f1b65d 30%,#e47a48 68%,#bd523e 100%); box-shadow: 0 0 0 18px rgba(238,177,103,.12),0 0 0 55px rgba(238,177,103,.08),0 0 75px rgba(222,116,68,.24); }
+.art-sun { position: absolute; z-index: 2; top: 19%; left: 53%; width: clamp(125px,15vw,205px); height: clamp(125px,15vw,205px); aspect-ratio: auto; flex: none; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 35% 31%,#fff1b8 0 5%,#f1b65d 30%,#e47a48 68%,#bd523e 100%); box-shadow: 0 0 0 18px rgba(238,177,103,.12),0 0 0 55px rgba(238,177,103,.08),0 0 75px rgba(222,116,68,.24); }
 .art-horizon { position: absolute; z-index: 3; right: 0; bottom: 23%; left: 0; height: 1px; background: rgba(40,67,57,.35); }
 .art-land { position: absolute; right: -8%; bottom: 0; left: -8%; height: 42%; }
 .art-land-back { z-index: 3; background: #849b86; clip-path: polygon(0 58%,18% 32%,36% 52%,55% 12%,72% 46%,88% 25%,100% 51%,100% 100%,0 100%); }
@@ -195,7 +195,7 @@ a { color: inherit; text-decoration: none; }
   .opening-scene { display: flex; min-height: 0; flex-direction: column; align-items: stretch; gap: 27px; padding: 38px 0 20px; }
   .opening-left { order: 1; }
   .weather-art { order: 0; min-height: 300px; }
-  .art-sun { top: 19%; width: 120px; }
+  .art-sun { top: 19%; left: 53%; width: 120px; height: 120px; transform: translateX(-50%); }
   .art-cloud { top: 34%; transform: scale(.65); transform-origin: left center; }
   .art-cloud-b { top: 48%; transform: scale(.42); }
   .place-heading { margin-top: 28px; }
