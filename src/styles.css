@@ -368,3 +368,80 @@ button { cursor: pointer; }
   .location-line { font-size: 14px; }
   .metric span, .sun-panel-head, .sun-panel-foot { font-size: 11px; }
 }
+
+
+.search-field {
+  border: 1.5px solid #aebdca;
+  background: linear-gradient(180deg,#f8fafc 0%,#e8eef3 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.95), 0 5px 16px rgba(37,83,121,.15), 0 0 0 3px rgba(39,136,245,.09);
+}
+.search-field > svg {
+  color: #287fd3;
+  stroke-width: 2.2;
+}
+.search-field input {
+  font-size: 16px;
+  font-weight: 500;
+}
+.search-field input::placeholder {
+  color: #586a79;
+  font-weight: 500;
+}
+.search-field button {
+  width: 35px;
+  height: 35px;
+  flex-basis: 35px;
+  color: #fff;
+  background: linear-gradient(145deg,#65b0ff 0%,#2788f5 52%,#1769ca 100%);
+  box-shadow: 0 3px 8px rgba(28,91,158,.28), inset 0 1px 1px rgba(255,255,255,.55);
+}
+.phone-view {
+  font-size: 16px;
+}
+.brand-mark { font-size: 19px; }
+.location-line { font-size: 16px; }
+.condition-name { font-size: 16px; }
+.current-copy strong { font-size: 64px; }
+.current-copy small { font-size: 14px; }
+.metric strong { font-size: 15px; }
+.metric span { font-size: 13px; }
+.detail-title { font-size: 15px; }
+.detail-card > strong { font-size: 21px; }
+.detail-card p { font-size: 15px; }
+.detail-card > span, .detail-pair span { font-size: 14px; }
+.detail-pair strong { font-size: 16px; }
+.sun-panel-head { font-size: 13px; }
+.sun-panel-head strong { font-size: 15px; }
+.sun-panel-foot { font-size: 13px; }
+.forecast-title > span { font-size: 18px; }
+.daily-card > span { font-size: 13px; }
+.daily-card strong { font-size: 18px; }
+.daily-card small { font-size: 14px; }
+.hourly-heading strong { font-size: 17px; }
+.hourly-heading span { font-size: 14px; }
+.hour-column > strong { font-size: 15px; }
+.hour-column > span { font-size: 13px; }
+.hourly-foot { font-size: 14px; }
+.forecast-extra span { font-size: 13px; }
+.forecast-extra strong { font-size: 16px; }
+.nav-item b { font-size: 14px; }
+.search-results button, .search-results small { font-size: 14px; }
+.inline-error { font-size: 14px; }
+.settings-heading span { font-size: 12px; }
+.settings-heading h2 { font-size: 28px; }
+.setting-row strong { font-size: 16px; }
+.setting-row small { font-size: 14px; }
+.unit-switch button, .setting-action { font-size: 14px; }
+.settings-note { font-size: 13px; }
+@media (max-width: 520px) {
+  .search-field { height: 52px; min-height: 52px; }
+  .search-field input { font-size: 16px; }
+  .location-line { font-size: 16px; }
+  .metric strong { font-size: 15px; }
+  .metric span { font-size: 13px; }
+  .daily-card > span { font-size: 12px; }
+  .daily-card strong { font-size: 17px; }
+  .daily-card small { font-size: 13px; }
+  .hour-column > strong { font-size: 14px; }
+  .hour-column > span { font-size: 12px; }
+}
