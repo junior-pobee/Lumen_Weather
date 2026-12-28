@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowLeft, Bookmark, ChevronLeft, ChevronRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudMoon, CloudRain, CloudSun, Compass, Droplets, Eye, Gauge, LocateFixed, Map, MapPin, Moon, MoreHorizontal, Navigation, Search, Settings, Sun, Sunrise, Sunset, Thermometer, Wind } from "lucide-react";
+import { Activity, ArrowLeft, Bookmark, ChevronLeft, ChevronRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudMoon, CloudRain, CloudSun, Compass, Droplets, Eye, Gauge, LocateFixed, MapPin, Moon, MoreHorizontal, Navigation, Search, Settings, Sun, Sunrise, Sunset, Thermometer, Wind } from "lucide-react";
 import { describeWeather, getAirQuality, getWeather, searchPlaces, type Place, type WeatherData } from "./weather";
 
 const fallbackPlace: Place = { name: "Accra", country: "Ghana", admin1: "Greater Accra", latitude: 5.6037, longitude: -0.187, timezone: "Africa/Accra" };
@@ -38,7 +38,7 @@ function App() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Place[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [screen, setScreen] = useState<"weather" | "forecast" | "map">("weather");
+  const [screen, setScreen] = useState<"weather" | "forecast">("weather");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [temperatureUnit, setTemperatureUnit] = useState<"C" | "F">("C");
   const [loading, setLoading] = useState(true);
@@ -177,25 +177,7 @@ function App() {
           <section className="forecast-extra"><div><Thermometer /><span>Feels like<strong>{weather ? Math.round(weather.current.apparent) + "°" : "—"}</strong></span></div><div><Wind /><span>Wind<strong>{weather ? Math.round(weather.current.windSpeed) + " km/h" : "—"}</strong></span></div><div><Droplets /><span>Humidity<strong>{weather ? Math.round(weather.current.humidity) + "%" : "—"}</strong></span></div></section>
         </>}
 
-        {screen === "map" && <>
-          <section className="map-heading"><button className="back-button" onClick={() => setScreen("weather")}><ChevronLeft size={18} /></button><span>Search For City</span><button className="round-action mini" onClick={useMyLocation}><LocateFixed size={16} /></button></section>
-          <form className="map-search" onSubmit={event => { event.preventDefault(); runSearch(); }}><Search size={15} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder={place.name} aria-label="Search for city" /><button type="submit"><ChevronRight size={17} /></button></form>
-          {searchOpen && results.length > 0 && <div className="map-results">{results.map((item, index) => <button key={item.latitude + "-" + item.longitude + "-" + index} onClick={() => { loadPlace(item); setSearchOpen(false); setQuery(""); }}><MapPin size={14} />{item.name}, {item.country}</button>)}</div>}
-          <section className="map-surface" aria-label="Map preview">
-            <svg viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <path d="M-15 55 25 32 56 45 78 20 111 28 126 55 151 62 165 91 151 112 171 135 155 162 126 166 114 190 88 181 65 202 42 184 18 193 -10 168Z" />
-              <path d="M130 214 157 199 181 211 195 235 187 266 203 287 193 321 178 351 163 382 143 366 132 333 116 306 119 276 104 251Z" />
-              <path d="M212 42 244 24 274 34 290 20 322 36 341 28 370 51 399 43 437 69 425 104 397 119 380 145 351 148 330 170 302 157 279 171 257 151 232 163 217 135 194 122 207 92Z" />
-              <path d="M251 205 279 187 309 195 328 221 348 233 356 267 340 297 329 330 302 345 284 329 267 302 245 284 238 254Z" />
-              <path d="M346 365 371 352 393 365 402 391 383 410 358 405 340 386Z" />
-              <path d="M30 432 61 414 94 421 115 442 102 465 69 476 38 462Z" />
-            </svg>
-            <div className="map-marker"><span /><i /></div>
-            <div className="map-label label-one">{place.name}</div><div className="map-label label-two">Weather view</div>
-            <div className="map-zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button onClick={useMyLocation} aria-label="Locate me"><LocateFixed size={16} /></button></div>
-            <div className="map-layers"><button aria-label="Map layers"><Compass size={17} /></button><button aria-label="Weather layers"><Cloud size={17} /></button></div>
-          </section>
-        </>}
+
 
         {settingsOpen && <div className="settings-backdrop" onClick={() => setSettingsOpen(false)}><section className="settings-panel" onClick={event => event.stopPropagation()}><div className="settings-heading"><div><span>PERSONALIZE</span><h2>Settings</h2></div><button onClick={() => setSettingsOpen(false)} aria-label="Close settings">×</button></div><div className="setting-row"><div><strong>Temperature unit</strong><small>Choose how temperatures appear</small></div><div className="unit-switch"><button className={temperatureUnit === "C" ? "selected" : ""} onClick={() => setTemperatureUnit("C")}>°C</button><button className={temperatureUnit === "F" ? "selected" : ""} onClick={() => setTemperatureUnit("F")}>°F</button></div></div><div className="setting-row"><div><strong>Current location</strong><small>Refresh weather for your location</small></div><button className="setting-action" onClick={() => { useMyLocation(); setSettingsOpen(false); }}><LocateFixed size={16} /> Locate</button></div><div className="setting-row"><div><strong>Saved locations</strong><small>{saved.length} saved places</small></div><button className="setting-action" onClick={() => { setSettingsOpen(false); setScreen("weather"); }}>View</button></div><p className="settings-note">Lumen Weather · Live weather information</p></section></div>}
 
@@ -204,7 +186,6 @@ function App() {
         <nav className="bottom-nav" aria-label="Weather navigation">
           <button className={screen === "weather" ? "nav-item active" : "nav-item"} onClick={() => setScreen("weather")}><span><Cloud size={18} /></span>{screen === "weather" && <b>Weather</b>}</button>
           <button className={screen === "forecast" ? "nav-item active" : "nav-item"} onClick={() => setScreen("forecast")}><span><Sun size={18} /></span>{screen === "forecast" && <b>Forecast</b>}</button>
-          <button className={screen === "map" ? "nav-item active" : "nav-item"} onClick={() => setScreen("map")}><span><Map size={18} /></span>{screen === "map" && <b>Map</b>}</button>
           <button className={settingsOpen ? "nav-item active" : "nav-item"} onClick={() => setSettingsOpen(true)} aria-label="Open settings"><span><Settings size={18} /></span></button>
         </nav>
       </div>
